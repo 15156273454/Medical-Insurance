@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>槎水镇医保政策培训手册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 头部样式 */
+        .header {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .header .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        /* 核心原则区域 */
+        .core-principle {
+            background: #fff8e1;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px dashed #ffd54f;
+        }
+        
+        .principle-title {
+            font-size: 22px;
+            color: #ff9800;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .principle-content {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .principle-item {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .principle-item.reward {
+            border-top: 4px solid #4caf50;
+        }
+        
+        .principle-item.penalty {
+            border-top: 4px solid #f44336;
+        }
+        
+        /* 主要内容区域 */
+        .content-section {
+            padding: 25px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #1a73e8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f0fe;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title .icon {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        /* 卡片样式 */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 300px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: #1a73e8;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3 .emoji {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+        
+        .card ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        
+        .card li {
+            margin-bottom: 8px;
+        }
+        
+        /* 特殊样式 */
+        .formula-box {
+            background: #e8f0fe;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            border-left: 5px solid #1a73e8;
+        }
+        
+        .formula {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a73e8;
+            margin: 10px 0;
+        }
+        
+        .example {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .example-title {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* 表格样式 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background: #1a73e8;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        /* 工作清单 */
+        .checklist {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+        
+        .checklist li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .checklist li:before {
+            content: "☐";
+            margin-right: 12px;
+            font-size: 18px;
+            color: #1a73e8;
+        }
+        
+        .checklist li.important:before {
+            content: "⭐";
+            color: #ff9800;
+        }
+        
+        /* 联系区域 */
+        .contact-section {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .contact-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            font-size: 20px;
+            margin: 15px 0;
+        }
+        
+        .contact-phone {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            .card-container {
+                flex-direction: column;
+            }
+            
+            .principle-content {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="badge">培训材料</div>
+            <h1>槎水镇医保政策"一本通"</h1>
+            <div class="subtitle">村干部现场答疑速查手册</div>
+        </div>
+        
+        <!-- 核心原则 -->
+        <div class="core-principle">
+            <div class="principle-title">📋 核心原则：两奖一罚</div>
+            <div class="principle-content">
+                <div class="principle-item reward">
+                    <h3>🎁 两大奖励</h3>
+                    <p>鼓励：连续参保、少生病 → <strong style="color: #4caf50;">有奖励</strong></p>
+                    <ul>
+                        <li>连续参保奖（老会员奖励）</li>
+                        <li>健康节约奖（好身体奖励）</li>
+                        <li>奖励政策从2025年开始执行</li>
+                    </ul>
+                </div>
+                <div class="principle-item penalty">
+                    <h3>⏳ 一个提醒</h3>
+                    <p>提醒：随意断保 → <strong style="color: #f44336;">有等待</strong></p>
+                    <ul>
+                        <li>等待期政策</li>
+                        <li>断保后果</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 两大福利红包 -->
+        <div class="content-section">
+            <h2 class="section-title"><span class="icon">🎁</span> 两大福利红包</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3><span class="emoji">📈</span> 连续参保奖（老会员奖励）</h3>
+                    <p><strong>大白话解释：</strong>一直交医保的"老主顾"，享受VIP升级待遇。</p>
+                    <p><strong>触发条件：</strong>连续交满4年后，第5年开始，每多交1年就算。</p>
+                    <p><strong>奖励内容：</strong>大病报销的最高额度每年涨3000元。</p>
+                    
+                    <div class="example">
+                        <div class="example-title">🌰 举个栗子</div>
+                        <p><strong>张三：</strong>2025-2028年连续交费，2029年再交，额度<strong>+3000元</strong>；2030年还交，额度<strong>+6000元</strong>。</p>
+                    </div>
+                    
+                    <p><strong>💡 重要提示：</strong>最高累计奖励6万元！</p>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="emoji">💚</span> 健康节约奖（好身体奖励）</h3>
+                    <p><strong>大白话解释：</strong>一年没报销，给医保基金省钱了，奖励你。</p>
+                    <p><strong>触发条件：</strong>当年一次都没报销（住院、大病都没报）。</p>
+                    <p><strong>奖励内容：</strong>第二年大病报销的最高额度直接涨3000元。</p>
+                    
+                    <div class="example">
+                        <div class="example-title">🌰 举个栗子</div>
+                        <p><strong>李四：</strong>2025年没住过院，2026年他的大病额度自动<strong>+3000元</strong>。</p>
+                    </div>
+                    
+                    <p><strong>💡 双重福利：</strong>两个奖励可同时享受！</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">⚠️</span> 关于"清零"的几种情况</h3>
+                <ul>
+                    <li><strong>情况A：断了续费</strong> - VIP等级清零，要重头积累年限，但已奖励的钱不收回。</li>
+                    <li><strong>情况B：用了奖励</strong> - 额度清零，但明年保持"好身体"可再获得。</li>
+                    <li><strong>情况C：居民转职工</strong> - 不享受连续参保激励，但保留奖励资格。</li>
+                    <li><strong>情况D：跨省参保</strong> - 不算断保，连续记录不受影响。</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 等待期政策 -->
+        <div class="content-section">
+            <h2 class="section-title"><span class="icon">⏳</span> 等待期政策</h2>
+            
+            <div class="formula-box">
+                <div>核心公式（必记）</div>
+                <div class="formula">总等待期 = 3个月（固定） + N个月（断了几年就加几个月）</div>
+                <div>等待期内看病，医保一分不报！</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">📝</span> 等待期计算示例</h3>
+                
+                <div class="example">
+                    <div class="example-title">🌰 王五案例</div>
+                    <p><strong>基本情况：</strong>王五断了2年（2025、2026未参保），2027年参保</p>
+                    <p><strong>等待期计算：</strong>3个月（固定） + 1个月（断了2年） = <strong>3个月</strong></p>
+                    <p><strong>优化方案：</strong>如果补缴2026年的钱，等待期变为：3个月 + (1-1)个月 = <strong>3个月</strong></p>
+                </div>
+                
+                <p><strong>💡 修复规则底线：</strong>断了4年及以上的，就算全补上，最短也得等6个月。</p>
+            </div>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>情况</th>
+                        <th>等待期计算</th>
+                        <th>示例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>错过集中缴费或去年没参保</td>
+                        <td>固定等待3个月</td>
+                        <td>老王2026年3月缴费，6月才生效</td>
+                    </tr>
+                    <tr>
+                        <td>断保多年再参保</td>
+                        <td>3个月 + 断保年数 - 1</td>
+                        <td>断2年 = 4个月等待期</td>
+                    </tr>
+                    <tr>
+                        <td>花钱修复等待期</td>
+                        <td>补缴1年，少等1个月</td>
+                        <td>断2年补1年 = 3个月等待期</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 常见问题 -->
+        <div class="content-section">
+            <h2 class="section-title"><span class="icon">❓</span> 村民常问问题</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3><span class="emoji">💳</span> 缴费与等待期</h3>
+                    <ul>
+                        <li><strong>Q：去年忘了交，今年交了啥时候能报销？</strong><br>A：缴费后等3个月。如3月5日交，6月5日后才能报销。</li>
+                        <li><strong>Q：断了几年，怎样缴费最划算？</strong><br>A：补缴最近一年的费用，可缩短1个月等待期。</li>
+                        <li><strong>Q：等待期从什么时候开始算？</strong><br>A：从缴费成功当天开始计算。</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="emoji">🏆</span> 奖励与额度</h3>
+                    <ul>
+                        <li><strong>Q：两个奖励可以同时享受吗？</strong><br>A：可以！两个红包不冲突，可双重奖励。</li>
+                        <li><strong>Q：用了奖励的额度，会没吗？</strong><br>A：用掉的额度没了，但明年保持条件可再获得。</li>
+                        <li><strong>Q：奖励有上限吗？</strong><br>A：有，累计不超过6万元。</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="emoji">🔄</span> 特殊情况</h3>
+                    <ul>
+                        <li><strong>Q：居民医保转职工医保算断保吗？</strong><br>A：3个月内转换不算断保，年限接着算。</li>
+                        <li><strong>Q：跨省参保算断保吗？</strong><br>A：不算断保，连续记录有效。</li>
+                        <li><strong>Q：新生儿需要等待期吗？</strong><br>A：新生儿等特殊群体无需等待期。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 村干部工作清单 -->
+        <div class="content-section">
+            <h2 class="section-title"><span class="icon">📋</span> 村干部工作自查清单</h2>
+            
+            <ul class="checklist">
+                <li class="important">核对村里未缴费人员名单，重点联系</li>
+                <li>摸清可能断保的在外务工人员，电话提醒</li>
+                <li class="important">把"两奖一罚"的大白话政策在微信群里发一遍</li>
+                <li>在村务公开栏贴上医保政策核心内容</li>
+                <li class="important">帮老人、残疾人等特殊群体代办缴费、查询</li>
+                <li>收到村民咨询，先查阅本手册</li>
+                <li class="important">遇到解决不了的问题，及时联系镇医保经办人</li>
+                <li>定期更新村民参保状态台账</li>
+            </ul>
+            
+            <div class="card">
+                <h3><span class="emoji">💡</span> 宣传要点提示</h3>
+                <ul>
+                    <li>重点宣传<strong>"不断保的好处"</strong>和<strong>"断了保的麻烦"</strong></li>
+                    <li>用村民身边的真实例子讲解政策</li>
+                    <li>针对不同人群（老人、外出务工人员）采用不同沟通方式</li>
+                    <li>及时反馈村民的疑问和特殊情况</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 联系区域 -->
+        <div class="contact-section">
+            <h2 class="contact-title">📞 镇政府后台支持</h2>
+            <div class="contact-info">联系人：唐正宏</div>
+            <div class="contact-phone">15156273454</div>
+            <p>遇到手册上解决不了的疑难问题，请随时联系我们！</p>
+            <p style="margin-top: 15px; opacity: 0.9;">我们的使命：<strong>动员村民"连续参保、按时参保"，就是帮他们守住钱袋子！</strong></p>
+        </div>
+        
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>槎水镇人民政府制 · 2025年版本</p>
+            <p>让政策走进每家每户 · 让服务温暖人心</p>
+        </div>
+    </div>
+</body>
+</html>
